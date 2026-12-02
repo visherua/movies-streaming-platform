@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sitelink",
+    "type": "inputstring",
+    "name": "Site Link",
+    "value": "https://1337x.to/"
+  },
+  {
+    "id": "cookieheader",
+    "type": "hiddendata",
+    "name": "CookieHeader",
+    "value": ""
+  },
+  {
+    "id": "lasterror",
+    "type": "hiddendata",
+    "name": "LastError",
+    "value": ""
+  },
+  {
+    "id": "filterbyuploader",
+    "type": "inputstring",
+    "name": "Filter by Uploader",
+    "value": ""
+  },
+  {
+    "id": "primarydownloadlink",
+    "type": "inputselect",
+    "name": "Primary Download link",
+    "options": {
+      "//itorrents.": "iTorrents",
+      "magnet:": "magnet"
+    },
+    "value": "magnet:"
+  },
+  {
+    "id": "fallbackdownloadlink",
+    "type": "inputselect",
+    "name": "Fallback Download link",
+    "options": {
+      "//itorrents.": "iTorrents",
+      "magnet:": "magnet"
+    },
+    "value": "//itorrents."
+  },
+  {
+    "id": "disablesorting-1337xpreventssortingsearchesduringhighserverload,whichbreakstheindexerwhenperformingakeywordsearch-disableifyougetzeroresults",
+    "type": "inputbool",
+    "name": "Disable sorting - 1337x prevents sorting searches during high server load, which breaks the indexer when performing a keyword search - disable if you get zero results",
+    "value": false
+  },
+  {
+    "id": "sortrequestedfromsite",
+    "type": "inputselect",
+    "name": "Sort requested from site",
+    "options": {
+      "time": "created",
+      "seeders": "seeders",
+      "size": "size"
+    },
+    "value": "time"
+  },
+  {
+    "id": "orderrequestedfromsite",
+    "type": "inputselect",
+    "name": "Order requested from site",
+    "options": {
+      "desc": "desc",
+      "asc": "asc"
+    },
+    "value": "desc"
+  },
+  {
+    "id": "tags",
+    "type": "inputtags",
+    "name": "Tags",
+    "value": ""
+  }
+]

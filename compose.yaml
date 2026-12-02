@@ -1,0 +1,37 @@
+name: lampac-home
+services:
+  lampac:
+    image: ghcr.io/lampac-nextgen/lampac:1.92.0@sha256:0ccd2f9f514f04b3376a39f9dd89ab5d0c6badab797cf3e289d6d0fcb0416454
+    restart: unless-stopped
+    ports:
+      - "${LAMPAC_BIND_IP:-127.0.0.1}:9118:9118"
+    volumes:
+      - type: bind
+        source: ./init.conf
+        target: /lampac/init.conf
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./lampainit-invc.js
+        target: /lampac/plugins/override/lampainit-invc.js
+        read_only: true
+        bind: {create_host_path: false}
+      - ./state/database:/lampac/database
+      - ./state/lampa-client:/lampac/wwwroot/lampa-main
+      - ./state/torrserver:/lampac/data/ts
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--max-time", "4", "http://127.0.0.1:9118/version?type=hash"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+  jackett:
+    image: ghcr.io/linuxserver/jackett:0.25.57@sha256:26ee24e9ff8ea97281f9db231f39c35d79bf3d1f34a30f12c14f19d0b3840ba1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9117:9117"
+    volumes:
+      - ./state/jackett:/config
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
+    restart: unless-stopped

@@ -1,0 +1,8 @@
+.env
+state/
+backups/
+*.backup*
+*.torrent
+.DS_Store
+__pycache__/
+*.pyc
